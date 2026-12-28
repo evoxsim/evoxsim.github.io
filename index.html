@@ -18,14 +18,12 @@
 *{box-sizing:border-box;margin:0}
 :root{
   /* ширина картинки: на телефоне в экран входят костёр и все буквы EVOX */
-  --w:max(100vw,min(192vw,1150px));
-  /* сдвиг картинки вправо, чтобы на телефоне был виден костёр */
-  --sd:min(calc(var(--w)*.069),calc((var(--w) - 100vw)/2));
+  --w:max(100vw,min(168vw,1150px));
   /* где кончаются буквы */
   --niz:min(calc(var(--w)*.362),56vh);
 }
 body{min-height:100vh;min-height:100svh;background:linear-gradient(#6b89b0 60%,#56749d);color:#fff6e6;font-family:Sofia,"Arial Narrow",sans-serif;overflow-x:hidden;position:relative}
-.fon,.siyanie{position:absolute;left:calc(50% + var(--sd));top:calc(var(--niz) - var(--w)*.362);width:var(--w);aspect-ratio:16/9;background:url(fon.webp) center/100% 100%;transform:translateX(-50%)}
+.fon,.siyanie{position:absolute;left:50%;top:calc(var(--niz) - var(--w)*.362);width:var(--w);aspect-ratio:16/9;background:url(fon.webp) center/100% 100%;transform:translateX(-50%)}
 .fon{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 .fon img{position:absolute;display:block;height:auto}
 .fon .g{left:50.2206%;top:35.817%;width:6.0294%}
@@ -39,8 +37,8 @@ body{min-height:100vh;min-height:100svh;background:linear-gradient(#6b89b0 60%,#
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;width:min(100% - 44px,400px);margin:auto;padding:calc(var(--niz) + 34px) 0 40px;text-align:center}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-p{font-size:32px;font-weight:640;line-height:1;color:#10284c;margin-bottom:30px}
-a{position:relative;display:flex;align-items:center;gap:16px;height:88px;padding:11px 30px 0 26px;margin-bottom:30px;color:#2a1a0c;text-decoration:none;text-align:left;
+p{font-size:clamp(30px,8.6vw,36px);font-weight:640;line-height:1;color:#10284c;margin-bottom:30px}
+a{position:relative;display:flex;align-items:center;justify-content:center;height:88px;padding:11px 78px 0;margin-bottom:30px;color:#2a1a0c;text-decoration:none;text-align:center;
   border:4px solid #4a4644;border-radius:9px;
   background:radial-gradient(120% 90% at 12% 110%,#a9560f88,transparent 55%),radial-gradient(70% 70% at 96% 0,#b8641466,transparent 60%),linear-gradient(#efae2c,#d98d17);
   box-shadow:inset 0 2px 0 #ffd97a99,inset 0 -5px 9px #7a3f0a77,0 7px 0 #35312f,0 16px 20px #1b355f77;transition:transform .15s,box-shadow .15s}
@@ -52,10 +50,19 @@ a::before{content:"";position:absolute;inset:7px;background:
   radial-gradient(circle at 40% 35%,#ffe3a0,#8a5312 60%,transparent 66%) 0 100%/9px 9px,
   radial-gradient(circle at 40% 35%,#ffe3a0,#8a5312 60%,transparent 66%) 100% 100%/9px 9px;background-repeat:no-repeat}
 .sneg{position:absolute;left:-9px;top:-15px;width:calc(100% + 18px);height:32px;filter:drop-shadow(0 2px 1px #5b3a1455)}
-.zn{width:42px;height:42px;flex:none}
+.zn{position:absolute;left:26px;top:calc(50% + 5px);width:46px;height:46px;transform:translateY(-50%)}
 b,small{white-space:nowrap}
 b{display:block;font-size:40px;font-weight:800;line-height:.95}
 small{display:block;font-size:23px;font-weight:600;line-height:1.1;color:#4d2f10}
+/* высокий телефон: кнопки крупнее, внизу меньше пустоты */
+@media(orientation:portrait) and (min-height:720px) and (max-width:600px){
+  main{padding-top:calc(var(--niz) + 44px)}
+  p{margin-bottom:46px}
+  a{height:clamp(100px,14vh,124px);margin-bottom:44px;padding-top:13px}
+  b{font-size:clamp(44px,5.8vh,52px)} small{font-size:clamp(25px,3.2vh,29px)}
+  .zn{width:56px;height:56px;left:24px}
+  .sneg{top:-18px;height:38px}
+}
 @media(prefers-reduced-motion:reduce){.siyanie,.fon i{animation:none}.fon img{display:none}}
 </style>
 </head>
